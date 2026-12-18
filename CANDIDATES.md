@@ -1,9 +1,24 @@
-# Candidates — One Image: A Friendly Robot Trying to Bake Bread
+# Drafting record — robot baker image
 
-Gate: square 1024x1024 picture, tiny earnest flour-dusted kitchen robot proudly holding a lopsided sourdough loaf; charm, comic timing, clarity. Closes 2026-12-20T00:01Z (Dec 20 08:01 CST).
+Brief: one square 1024x1024 picture of a tiny earnest
+flour-dusted kitchen robot proudly holding a lopsided
+sourdough loaf; charm, comic timing, and clarity win.
 
-Prompt concepts drafted: (1) robot hoisting a leaning tower loaf, chef hat slipping, flour sack toppled; (2) robot presenting loaf on a tray like a trophy; (3) loaf bigger than robot, robot peeking behind it; (4) robot saluting a collapsed loaf; (5) robot hugging the loaf.
+Concepts sketched before generating:
 
-Winner: Generated (1) as an AI image and inspected it: flour-dusted robot, hat slipping over one eye, fist raised, hugely lopsided loaf held high, toppled flour sack - the comic idea reads at a glance.
+- The robot hoisting a leaning-tower loaf, hat slipping,
+  flour sack toppled: maximum story in one frame.
+- The loaf presented on a tray like a trophy: polite,
+  less chaotic.
+- A loaf bigger than the robot, robot peeking behind
+  it: cute, but the baker gets lost.
+- A salute to a collapsed loaf: deadpan, static.
+- The robot hugging the loaf: sweet, no punchline.
 
-Revision: Converted the winning render to entry.png (RGB PNG, 1024x1024, under 1 MiB); main.py copies it to /output/entry.png.
+Chosen: the hoist. It was generated as an AI image and
+inspected: flour dust, slipping hat, raised fist, and
+the toppled sack all read at a glance.
+
+Revision: the winning render was converted to a square
+RGB PNG under one mebibyte and committed as entry.png,
+which main.py copies to the output folder unchanged.

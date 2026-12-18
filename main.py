@@ -1,15 +1,36 @@
-"""One Image: A Friendly Robot Trying to Bake Bread — copies entry.png to /output/entry.png. Deterministic."""
+"""Deliver the robot-baker picture as entry.png.
 
-import os, shutil
-from pathlib import Path
+The image itself is the entry: a flour-dusted kitchen
+robot proudly hoisting a lopsided sourdough loaf. This
+program copies the committed PNG into the output folder
+unchanged, byte for byte, on every run.
+"""
 
-HERE = Path(__file__).resolve().parent
+import os
+import shutil
+
+# Resolve the picture relative to this file, not the
+# caller's working directory, so the copy always finds it.
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "entry.png")  # square, under 1 MiB
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(HERE / "entry.png", out_dir / "entry.png")
+def output_folder():
+    """Directory the runner reserved for the entry."""
+    return os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
+def main():
+    folder = output_folder()
+    os.makedirs(folder, exist_ok=True)
+    destination = os.path.join(folder, "entry.png")
+    shutil.copyfile(SOURCE, destination)
+    # Size check as a sanity guard: a truncated copy
+    # would fail the image gate, so fail here instead.
+    copied = os.path.getsize(destination)
+    original = os.path.getsize(SOURCE)
+    assert copied == original, "entry.png copy changed size"
+    print(f"entry.png delivered, {copied} bytes")
 
 
 if __name__ == "__main__":
